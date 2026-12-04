@@ -13,7 +13,7 @@ class PackagingContracts(unittest.TestCase):
     def test_initial_tone_abi_and_packages(self):
         self.assertTrue((ROOT / "Cargo.toml").exists(), "tone package manifest is missing")
         manifest = tomllib.loads((ROOT / "Cargo.toml").read_text())
-        self.assertEqual(manifest["package"]["version"], "0.1.0-alpha.1")
+        self.assertEqual(manifest["package"]["version"], "0.1.0-alpha.2")
         self.assertEqual(manifest["lib"]["crate-type"], ["cdylib"])
         makefile = (ROOT / "Makefile").read_text()
         self.assertIn("SOVERSION := 1", makefile)
@@ -25,7 +25,7 @@ class PackagingContracts(unittest.TestCase):
                          ["librptadvtone1", "librptadvtone-dev"])
         self.assertIn("librptadvtone1 (= ${binary:Version})", control)
         self.assertTrue((ROOT / "debian/changelog").read_text().startswith(
-            "librptadvtone (0.1.0~alpha1-1)"))
+            "librptadvtone (0.1.0~alpha2-1)"))
 
 
 if __name__ == "__main__":
